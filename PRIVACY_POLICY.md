@@ -1,6 +1,6 @@
 # Privacy Policy for Gaze (SpeedRead Extension)
 
-**Last updated: August 11, 2026**
+**Last updated: August 12, 2026**
 
 This Privacy Policy describes how the Gaze Chrome Extension ("Gaze", "the
 Extension", "we", "us") handles information. Gaze is built to run entirely
@@ -27,6 +27,13 @@ using the Chrome `storage` API:
   choose "Read in Gaze," that text is passed directly to the reader on the
   same page. It is not recorded anywhere unless you separately save it as
   a clip.
+- **Exporting or sending highlights to Obsidian** — downloading your saved
+  clips (Markdown, Text, JSON, or CSV) builds the file entirely on your
+  device and hands it to your browser's own download mechanism; "Send to
+  Obsidian" builds an `obsidian://` link and hands it to your operating
+  system, which opens it in the Obsidian desktop app already installed on
+  your computer. Neither action makes a network request — there is no
+  Obsidian server involved, and nothing is uploaded anywhere.
 
 None of the above ever leaves your device to a server we control. If you
 are signed into Chrome with sync enabled, `chrome.storage.sync` data is
@@ -42,11 +49,18 @@ your settings and reading position the next time you use it.
 
 ## 3. Permissions We Request, and Why
 
+Most permissions below are granted automatically when you install Gaze. One
+— broad access to read page addresses — is **optional and off by default**;
+Gaze only asks for it if you turn on a specific setting, and Chrome shows
+its own permission prompt when it does.
+
 | Permission | Purpose |
 |---|---|
 | `storage` | Save your settings, reading progress, and clips on your device (see Section 1). |
 | `contextMenus` | Add the "Read in Gaze" right-click option on selected text. |
-| Host permissions (`http://*/*`, `https://*/*`) | Let the reader overlay run on the pages you choose to use it on, and let the toolbar icon show whether a page is compatible. Gaze does not read or transmit page content anywhere off your device. |
+| `activeTab` | Let the reader overlay run on the current tab only when you explicitly launch it — toolbar icon, right-click menu, or the `Alt+R` shortcut. This access is temporary and tied to that action; Gaze cannot read a tab you haven't launched it on. |
+| `scripting` | Load Gaze's own reader code into the current tab at the moment you launch it (or, only if you enable the optional setting below, on every page you visit). This does not let Gaze read or transmit page content off your device. |
+| Host permissions (`http://*/*`, `https://*/*`) — **optional, off by default** | Only requested if you turn on **Settings → Toolbar → Automatic Compatibility Badge**, which shows a green/red badge on the toolbar icon for every page before you click anything. Turning it on triggers Chrome's own permission prompt the first time; declining leaves Gaze running exactly as it does by default. Per Chrome's own permission model, turning the setting off and back on afterward usually won't show that prompt again, since Chrome doesn't re-ask for something you already approved — you'll only see it again if you separately revoke Gaze's site access from `chrome://extensions`. Whether or not this setting is on, Gaze does not read or transmit page content anywhere off your device. |
 
 ## 4. Data Sharing and Third Parties
 
@@ -55,6 +69,13 @@ Gaze includes one vendored, offline library (`compromise.min.js`, a
 part-of-speech tagger) that runs locally in your browser for phrase
 detection — it is not a service, makes no network calls, and receives no
 data from you.
+
+Exporting your highlights, or using "Send to Obsidian" (see Section 1), is
+not third-party sharing in the sense this section means: both are local
+hand-offs you trigger yourself — a file your browser downloads, or a link
+your operating system opens in the Obsidian app already on your computer —
+not a transmission to any company's server. Obsidian itself never receives
+anything from Gaze over the network, because there is no network step.
 
 ## 5. Data Retention and Deletion
 
